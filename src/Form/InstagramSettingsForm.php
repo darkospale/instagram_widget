@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\suprospect_instagram\Form;
+namespace Drupal\instagram_widget\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
@@ -26,7 +26,7 @@ final class InstagramSettingsForm extends ConfigFormBase {
    */
   protected function getEditableConfigNames(): array {
     return [
-      'suprospect_instagram.settings',
+      'instagram_widget.settings',
     ];
   }
 
@@ -34,8 +34,8 @@ final class InstagramSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $config = $this->config('suprospect_instagram.settings');
-    $redirect_uri = Url::fromRoute('suprospect_instagram.auth', [], ['absolute' => TRUE])->toString();
+    $config = $this->config('instagram_widget.settings');
+    $redirect_uri = Url::fromRoute('instagram_widget.auth', [], ['absolute' => TRUE])->toString();
 
     $form['header']['#markup'] = $this->t('To get the App ID and App Secret you need to follow steps 1-3 <a href="@site" target="@blank">here</a> (command line not needed). Then add them here and save the page. Once the credentials are saved, a link to generate the Access Token will appear.', [
       '@site' => 'https://developers.facebook.com/docs/instagram-basic-display-api/getting-started',
@@ -130,7 +130,7 @@ final class InstagramSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $config = $this->config('suprospect_instagram.settings');
+    $config = $this->config('instagram_widget.settings');
     foreach ($form_state->getValues() as $key => $value) {
       $config->set($key, $value);
     }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\suprospect_instagram\Plugin\Block;
+namespace Drupal\instagram_widget\Plugin\Block;
 
 use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockPluginInterface;
@@ -11,7 +11,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-use Drupal\suprospect_instagram\Services\InstagramPostCollectorFactory;
+use Drupal\instagram_widget\Services\InstagramPostCollectorFactory;
 use EspressoDev\InstagramBasicDisplay\InstagramBasicDisplay;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -43,7 +43,7 @@ final class InstagramPostBlock extends SocialBlockBase implements ContainerFacto
    *   Plugin definition parameter.
    * @param \Drupal\Core\Config\ConfigFactory $config_factory
    *   Configuration factory parameter.
-   * @param \Drupal\suprospect_instagram\Services\InstagramPostCollectorFactory $instagram
+   * @param \Drupal\instagram_widget\Services\InstagramPostCollectorFactory $instagram
    *   Instagram service parameter.
    * @param \Symfony\Component\HttpFoundation\Request $currentRequest
    *   Current request parameter.
@@ -57,7 +57,7 @@ final class InstagramPostBlock extends SocialBlockBase implements ContainerFacto
     protected Request $currentRequest,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
-    $this->config = $config_factory->getEditable('suprospect_instagram.settings');
+    $this->config = $config_factory->getEditable('instagram_widget.settings');
   }
 
   /**
@@ -69,7 +69,7 @@ final class InstagramPostBlock extends SocialBlockBase implements ContainerFacto
       $plugin_id,
       $plugin_definition,
       $container->get('config.factory'),
-      $container->get('suprospect_instagram.instagram'),
+      $container->get('instagram_widget.instagram'),
       $container->get('request_stack')->getCurrentRequest()
     );
   }
@@ -87,8 +87,8 @@ final class InstagramPostBlock extends SocialBlockBase implements ContainerFacto
       <strong>Access Token</strong> post expiry. <br /> Global Settings doesn\'t
       have this limitation so in case if you haven\'t configured them here yet,
       then you should configure the `FEED CONFIGURATION` at
-      <a href="@admin">/admin/config/suprospect_instagram/instagram</a>', [
-        '@admin' => Url::fromRoute('suprospect_instagram.settings_form')->toString(),
+      <a href="@admin">/admin/config/instagram_widget/instagram</a>', [
+        '@admin' => Url::fromRoute('instagram_widget.settings_form')->toString(),
       ])
     );
 
@@ -196,7 +196,7 @@ final class InstagramPostBlock extends SocialBlockBase implements ContainerFacto
       }
 
       $items[] = [
-        '#theme' => 'suprospect_instagram_post_' . $theme_type,
+        '#theme' => 'instagram_widget_post_' . $theme_type,
         '#post' => $post,
         '#cache' => [
           // Cache for 1 hour.
@@ -233,7 +233,7 @@ final class InstagramPostBlock extends SocialBlockBase implements ContainerFacto
     $instagram = new InstagramBasicDisplay([
       'appId' => $this->config->get('client_id'),
       'appSecret' => $this->config->get('app_secret'),
-      'redirectUri' => $this->currentRequest->getSchemeAndHttpHost() . Url::fromRoute('suprospect_instagram.auth')->toString(),
+      'redirectUri' => $this->currentRequest->getSchemeAndHttpHost() . Url::fromRoute('instagram_widget.auth')->toString(),
     ]);
 
     // Refresh this token.

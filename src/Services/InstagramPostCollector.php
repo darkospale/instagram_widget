@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Drupal\suprospect_instagram\Services;
+namespace Drupal\instagram_widget\Services;
 
 use EspressoDev\InstagramBasicDisplay\InstagramBasicDisplay;
 
 /**
  * The collector class for Instagram.
  *
- * @package Drupal\suprospect_instagram
+ * @package Drupal\instagram_widget
  */
 final class InstagramPostCollector {
 

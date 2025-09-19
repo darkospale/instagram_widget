@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\suprospect_instagram\Plugin\Block;
+namespace Drupal\instagram_widget\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Form\FormStateInterface;
@@ -27,7 +27,7 @@ abstract class SocialBlockBase extends BlockBase {
   public function blockForm($form, FormStateInterface $form_state): array {
     $form = parent::blockForm($form, $form_state);
     $settings = $this->getConfiguration();
-    $access = $this->currentUser->hasPermission('administer suprospect_instagram');
+    $access = $this->currentUser->hasPermission('administer instagram_widget');
 
     $form['override'] = [
       '#type' => 'checkbox',
@@ -94,7 +94,7 @@ abstract class SocialBlockBase extends BlockBase {
    */
   protected function blockFormElementStates(array &$form): void {
     $global_config = $this->config;
-    $privileged_user = $this->currentUser->hasPermission('administer suprospect_instagram');
+    $privileged_user = $this->currentUser->hasPermission('administer instagram_widget');
     $config_is_incomplete = FALSE;
     foreach ($form['overrides'] as $key => $val) {
       if (strrpos($key, '#') === 0) {
@@ -120,7 +120,7 @@ abstract class SocialBlockBase extends BlockBase {
       $form['override']['#disabled'] = TRUE;
       $form['override']['#default_value'] = 1;
       $form['override']['#description'] = $this->t('To disable this option, configure default values at @admin', [
-        '@admin' => Url::fromRoute('suprospect_instagram.configuration')->toString(),
+        '@admin' => Url::fromRoute('instagram_widget.configuration')->toString(),
       ]);
     }
 

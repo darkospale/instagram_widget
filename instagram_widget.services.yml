@@ -1,0 +1,4 @@
+services:
+  instagram_widget.instagram:
+    class: Drupal\instagram_widget\Services\InstagramPostCollectorFactory
+    arguments: ['@config.factory']

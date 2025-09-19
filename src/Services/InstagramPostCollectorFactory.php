@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\suprospect_instagram\Services;
+namespace Drupal\instagram_widget\Services;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
 
@@ -46,7 +46,7 @@ final class InstagramPostCollectorFactory {
    *   Config factory.
    */
   public function __construct(ConfigFactoryInterface $configFactory) {
-    $config = $configFactory->get('suprospect_instagram.settings');
+    $config = $configFactory->get('instagram_widget.settings');
     $this->defaultApiKey = $config->get('client_id');
     $this->defaultApiSecret = $config->get('api_secret');
     $this->defaultRedirectUri = $config->get('redirect_uri');
@@ -65,7 +65,7 @@ final class InstagramPostCollectorFactory {
    * @param string $accessToken
    *   The Access Token.
    *
-   * @return \Drupal\suprospect_instagram\Services\InstagramPostCollector
+   * @return \Drupal\instagram_widget\Services\InstagramPostCollector
    *   A fully configured instance from InstagramPostCollector.
    *
    * @throws \Exception

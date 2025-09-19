@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\suprospect_instagram\Controller;
+namespace Drupal\instagram_widget\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
@@ -11,7 +11,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * Returns responses for suprospect_instagram routes.
+ * Returns responses for instagram_widget routes.
  */
 final class InstagramAuthController extends ControllerBase {
 
@@ -35,12 +35,12 @@ final class InstagramAuthController extends ControllerBase {
     $token = '';
 
     if ($code) {
-      $config = $this->configFactory->getEditable('suprospect_instagram.settings');
+      $config = $this->configFactory->getEditable('instagram_widget.settings');
 
       $instagram = new InstagramBasicDisplay([
         'appId' => $config->get('client_id'),
         'appSecret' => $config->get('app_secret'),
-        'redirectUri' => Url::fromRoute('suprospect_instagram.auth', [], ['absolute' => TRUE])->toString(),
+        'redirectUri' => Url::fromRoute('instagram_widget.auth', [], ['absolute' => TRUE])->toString(),
       ]);
 
       // Get the short-lived access token (valid for 1 hour)

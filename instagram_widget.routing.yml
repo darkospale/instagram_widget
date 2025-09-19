@@ -1,0 +1,27 @@
+instagram_widget.configuration:
+  path: '/admin/config/services/instagram_widget'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'instagram_widget'
+  requirements:
+    _permission: 'administer instagram_widget'
+  options:
+    _admin_route: TRUE
+
+instagram_widget.settings_form:
+  path: '/admin/config/instagram_widget'
+  defaults:
+    _form: '\Drupal\instagram_widget\Form\InstagramSettingsForm'
+    _title: 'Instagram'
+  requirements:
+    _permission: 'administer instagram_widget'
+  options:
+    _admin_route: TRUE
+
+instagram_widget.auth:
+  path: '/instagram_widget/auth'
+  defaults:
+    _controller: '\Drupal\instagram_widget\Controller\InstagramAuthController::accessToken'
+    _title: 'Instagram Auth'
+  requirements:
+    _permission: 'administer instagram_widget'
