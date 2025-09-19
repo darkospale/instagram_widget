@@ -1,0 +1,6 @@
+suprospect_instagram.settings_form:
+  title: 'Instagram Settings Form'
+  route_name: suprospect_instagram.settings_form
+  description: 'Manage Instagram Settings'
+  parent: suprospect_core.admin
+  weight: 100

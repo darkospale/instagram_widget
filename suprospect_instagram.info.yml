@@ -1,0 +1,5 @@
+name: 'Suprospect instagram'
+type: module
+description: 'Provides users an option to easily fetch feed from Instagram and then display it accordingly using block.'
+core_version_requirement: ^10
+configure: suprospect_instagram.configuration

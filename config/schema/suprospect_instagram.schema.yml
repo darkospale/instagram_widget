@@ -1,0 +1,31 @@
+suprospect_instagram.settings:
+  type: config_object
+  label: "Instagram Settings"
+  mapping:
+    client_id:
+      type: string
+      label: "Client ID"
+    app_secret:
+      type: string
+      label: "App Secret"
+    redirect_uri:
+      type: string
+      label: "Redirect URI"
+    access_token:
+      type: string
+      label: "Access Token"
+    access_token_date:
+      type: string
+      label: "Access Token Created Date"
+    picture_count:
+      type: integer
+      label: "Picture Count"
+    video_thumbnail:
+      type: integer
+      label: "Show Video Thumbnails"
+    time_format:
+      type: string
+      label: "Date/Time Format"
+    post_link:
+      type: boolean
+      label: "Show Post URL"

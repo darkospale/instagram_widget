@@ -1,0 +1,4 @@
+services:
+  suprospect_instagram.instagram:
+    class: Drupal\suprospect_instagram\Services\InstagramPostCollectorFactory
+    arguments: ['@config.factory']
